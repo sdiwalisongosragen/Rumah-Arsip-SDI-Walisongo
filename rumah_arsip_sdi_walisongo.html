@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rumah Arsip SDI Walisongo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .islamic-pattern {
+            background-color: #064e3b;
+            background-image: radial-gradient(rgba(251, 191, 36, 0.12) 1px, transparent 1px),
+                              radial-gradient(rgba(16, 185, 129, 0.15) 1px, transparent 1px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ==================== HALAMAN LOGIN ==================== -->
+    <div id="login-view" class="min-h-screen flex flex-col lg:flex-row">
+        <!-- Panel Kiri: Branding & Identitas -->
+        <div class="lg:w-1/2 islamic-pattern text-white p-8 lg:p-16 flex flex-col justify-between relative overflow-hidden">
+            <div class="relative z-10">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-12 h-12 rounded-xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-amber-300 shadow-lg">
+                        <i class="fa-solid fa-box-archive text-2xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold tracking-tight">SDI Walisongo</h2>
+                        <p class="text-emerald-200 text-xs uppercase tracking-widest">Sistem Informasi Arsip</p>
+                    </div>
+                </div>
+                <div class="mt-8 lg:mt-16 max-w-md">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-medium mb-4 border border-amber-400/30">
+                        <i class="fa-brands fa-google-drive mr-1.5"></i> Terintegrasi Google Drive
+                    </span>
+                    <h1 class="text-3xl lg:text-4xl font-bold leading-tight mb-4">
+                        Rumah Arsip Digital SDI Walisongo
+                    </h1>
+                    <p class="text-emerald-100/90 text-sm lg:text-base leading-relaxed">
+                        Pusat penyimpanan, pengelolaan, dan akses dokumen sekolah yang tertata rapi, aman, mudah dicari, serta tersinkronisasi langsung dengan Google Drive.
+                    </p>
+                </div>
+            </div>
+
+            <div class="relative z-10 mt-10 pt-6 border-t border-emerald-700/60 flex flex-wrap gap-6 text-emerald-200 text-xs">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-amber-400"></i>
+                    <span>Akses Admin & Publik</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-cloud-arrow-up text-amber-400"></i>
+                    <span>Sinkronisasi Drive Real-time</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-mobile-screen text-amber-400"></i>
+                    <span>Responsif Semua Perangkat</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Kanan: Form Login -->
+        <div class="lg:w-1/2 flex items-center justify-center p-6 sm:p-12 bg-slate-50">
+            <div class="w-full max-w-md bg-white rounded-2xl shadow-xl shadow-slate-200/60 border border-slate-100 p-8">
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto mb-4 border border-emerald-100">
+                        <i class="fa-solid fa-school text-2xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-900">Selamat Datang</h2>
+                    <p class="text-slate-500 text-sm mt-1">Masuk untuk mengelola atau melihat arsip sekolah</p>
+                </div>
+
+                <!-- Form Login Admin -->
+                <form id="login-form" class="space-y-4">
+                    <div>
+                        <label for="login-email" class="block text-sm font-medium text-slate-700 mb-1.5">Email / Username Admin</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                <i class="fa-regular fa-envelope"></i>
+                            </span>
+                            <input type="text" id="login-email" required
+                                placeholder="admin@sdiwalisongo.sch.id"
+                                class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="login-password" class="block text-sm font-medium text-slate-700 mb-1.5">Kata Sandi</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                <i class="fa-solid fa-lock"></i>
+                            </span>
+                            <input type="password" id="login-password" required
+                                placeholder="••••••••"
+                                class="w-full pl-10 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                            <button type="button" id="toggle-password" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="login-error" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg p-3">
+                        <i class="fa-solid fa-circle-exclamation mr-1"></i> Email atau kata sandi salah.
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-2.5 px-4 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-xl shadow-md shadow-emerald-700/20 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        Masuk sebagai Admin / Staf
+                    </button>
+                </form>
+
+                <!-- Divider -->
+                <div class="relative my-6">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-slate-200"></div>
+                    </div>
+                    <div class="relative flex justify-center text-xs uppercase">
+                        <span class="bg-white px-3 text-slate-400 font-medium">Atau akses terbuka</span>
+                    </div>
+                </div>
+
+                <!-- Tombol Akses Publik / Tamu -->
+                <button type="button" id="btn-guest-login"
+                    class="w-full py-2.5 px-4 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-semibold rounded-xl transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-users-viewfinder"></i>
+                    Masuk sebagai Tamu / Akses Publik
+                </button>
+
+                <!-- Info Akun Demo -->
+                <div class="mt-6 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-600">
+                    <p class="font-semibold text-slate-700 mb-1 flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-info text-emerald-600"></i> Petunjuk Akun Demo Admin:
+                    </p>
+                    <div class="flex flex-wrap justify-between gap-2 text-slate-500">
+                        <span>Email: <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 text-slate-800 font-medium">admin@sdiwalisongo.sch.id</code></span>
+                        <span>Pass: <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 text-slate-800 font-medium">admin123</code></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== APLIKASI UTAMA (DASHBOARD) ==================== -->
+    <div id="app-view" class="hidden min-h-screen flex bg-slate-50">
+        <!-- Overlay Sidebar Mobile -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden backdrop-blur-xs"></div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-64 bg-emerald-900 text-white flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out shadow-xl lg:shadow-none">
+            <!-- Brand -->
+            <div class="h-16 px-5 flex items-center justify-between border-b border-emerald-800/80">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-amber-300">
+                        <i class="fa-solid fa-box-archive"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <h1 class="font-bold text-sm text-white">Rumah Arsip</h1>
+                        <p class="text-[11px] text-emerald-300 font-medium">SDI Walisongo</p>
+                    </div>
+                </div>
+                <button id="close-sidebar" class="lg:hidden text-emerald-200 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Menu Navigasi -->
+            <nav class="flex-1 px-3 py-5 space-y-1.5 overflow-y-auto">
+                <p class="px-3 text-[11px] font-semibold text-emerald-400 uppercase tracking-wider mb-2">Menu Utama</p>
+                
+                <button data-page="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-white bg-emerald-800/90 shadow-sm">
+                    <i class="fa-solid fa-chart-pie w-5 text-center text-amber-300"></i>
+                    <span>Dashboard</span>
+                </button>
+
+                <button data-page="explorer" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-emerald-100 hover:bg-emerald-800/60 hover:text-white">
+                    <i class="fa-brands fa-google-drive w-5 text-center"></i>
+                    <span>Folder & Arsip (Drive)</span>
+                </button>
+
+                <button data-page="settings" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-emerald-100 hover:bg-emerald-800/60 hover:text-white">
+                    <i class="fa-solid fa-sliders w-5 text-center"></i>
+                    <span>Panduan & Pengaturan</span>
+                </button>
+
+                <!-- Info Box Drive -->
+                <div class="mt-8 mx-1 p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-800 text-xs">
+                    <div class="flex items-center gap-2 text-amber-300 font-semibold mb-1.5">
+                        <i class="fa-solid fa-cloud-check"></i> Status Sinkronisasi
+                    </div>
+                    <p id="sidebar-sync-status" class="text-emerald-200 leading-relaxed mb-2.5">
+                        Terhubung ke Database Arsip & Google Drive.
+                    </p>
+                    <button id="sidebar-open-drive-btn" class="w-full py-1.5 px-2.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white font-medium transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        Buka Google Drive
+                    </button>
+                </div>
+            </nav>
+
+            <!-- User & Logout -->
+            <div class="p-4 border-t border-emerald-800/80">
+                <div class="flex items-center gap-3 mb-3 px-1">
+                    <div id="user-avatar" class="w-9 h-9 rounded-full bg-amber-400 text-emerald-950 font-bold flex items-center justify-center text-sm">
+                        A
+                    </div>
+                    <div class="overflow-hidden">
+                        <p id="user-name-label" class="text-sm font-semibold text-white truncate">Admin Arsip</p>
+                        <p id="user-role-label" class="text-[11px] text-emerald-300 truncate">Akses Penuh (Kelola)</p>
+                    </div>
+                </div>
+                <button id="btn-logout" class="w-full py-2 px-3 rounded-xl bg-emerald-950/70 hover:bg-red-600/90 text-emerald-100 hover:text-white text-sm font-medium transition flex items-center justify-center gap-2 border border-emerald-800 hover:border-red-500">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Keluar / Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Konten Utama -->
+        <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+            <!-- Header Atas -->
+            <header class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-30">
+                <div class="flex items-center gap-3 min-w-0">
+                    <button id="open-sidebar" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                    <h2 id="page-title" class="text-lg sm:text-xl font-bold text-slate-900 truncate">Dashboard</h2>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="flex-1 max-w-md hidden sm:block">
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                            <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                        </span>
+                        <input type="text" id="global-search"
+                            placeholder="Cari dokumen atau folder..."
+                            class="w-full pl-10 pr-4 py-2 bg-slate-100 border border-transparent rounded-xl text-sm focus:bg-white focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition">
+                    </div>
+                </div>
+
+                <!-- Badge Status Akses -->
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <span id="header-role-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <span class="hidden sm:inline">Admin</span>
+                    </span>
+                </div>
+            </header>
+
+            <!-- Area Konten Scrollable -->
+            <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+
+                <!-- Search Bar Mobile -->
+                <div class="sm:hidden mb-4">
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                            <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                        </span>
+                        <input type="text" id="mobile-search"
+                            placeholder="Cari dokumen atau folder..."
+                            class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:border-emerald-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- ========== PAGE 1: DASHBOARD ========== -->
+                <section id="page-dashboard" class="page-section space-y-6 fade-in">
+                    <!-- Banner Selamat Datang -->
+                    <div class="bg-gradient-to-r from-emerald-800 to-teal-700 rounded-2xl p-6 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-xl font-bold mb-1">Assalamu'alaikum, Selamat Datang!</h3>
+                            <p class="text-emerald-100 text-sm max-w-xl">
+                                Kelola dan temukan arsip resmi SDI Walisongo dengan mudah. Seluruh folder terhubung dengan Google Drive untuk akses cepat kapan saja.
+                            </p>
+                        </div>
+                        <button id="dash-go-explorer" class="shrink-0 px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-semibold text-sm rounded-xl shadow transition flex items-center gap-2 justify-center">
+                            <i class="fa-solid fa-folder-open"></i>
+                            Buka Folder Arsip
+                        </button>
+                    </div>
+
+                    <!-- Kartu Statistik -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-file-lines"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Total Dokumen</p>
+                                <p id="stat-total-files" class="text-2xl font-bold text-slate-900 mt-0.5">0</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-folder-tree"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Total Folder</p>
+                                <p id="stat-total-folders" class="text-2xl font-bold text-slate-900 mt-0.5">0</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Dokumen Terbaru</p>
+                                <p id="stat-recent-date" class="text-sm font-bold text-slate-900 mt-1">-</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+                                <i class="fa-brands fa-google-drive"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Sinkronisasi Drive</p>
+                                <p id="stat-drive-status" class="text-sm font-bold text-emerald-700 mt-1 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Aktif
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Daftar Dokumen Terbaru -->
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+                        <div class="p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900">Dokumen Terbaru</h3>
+                                <p class="text-xs text-slate-500">Daftar arsip yang baru saja ditambahkan atau diperbarui</p>
+                            </div>
+                            <button id="dash-view-all-btn" class="text-sm font-semibold text-emerald-700 hover:text-emerald-800 flex items-center gap-1">
+                                Lihat semua <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-slate-50 text-slate-500 text-xs uppercase font-semibold border-b border-slate-100">
+                                    <tr>
+                                        <th class="px-5 py-3.5">Nama Dokumen</th>
+                                        <th class="px-5 py-3.5">Folder</th>
+                                        <th class="px-5 py-3.5 hidden md:table-cell">Ukuran</th>
+                                        <th class="px-5 py-3.5 hidden sm:table-cell">Tanggal</th>
+                                        <th class="px-5 py-3.5 text-right">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-files-tbody" class="divide-y divide-slate-100">
+                                    <!-- Diisi oleh JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== PAGE 2: FOLDER & ARSIP (DRIVE) ========== -->
+                <section id="page-explorer" class="page-section hidden space-y-5 fade-in">
+                    <!-- Toolbar Atas Explorer -->
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <!-- Breadcrumb -->
+                        <nav id="breadcrumb-nav" class="flex items-center flex-wrap gap-1.5 text-sm font-medium text-slate-600">
+                            <!-- Diisi oleh JS -->
+                        </nav>
+
+                        <!-- Tombol Aksi -->
+                        <div class="flex flex-wrap items-center gap-2">
+                            <!-- Toggle Tampilan Daftar vs Embed Drive -->
+                            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200/60">
+                                <button id="mode-app-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-emerald-700 shadow-xs transition">
+                                    <i class="fa-solid fa-folder mr-1"></i> Explorer
+                                </button>
+                                <button id="mode-embed-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+                                    <i class="fa-brands fa-google-drive mr-1"></i> Embed Drive
+                                </button>
+                            </div>
+
+                            <button id="btn-sync-drive" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+                                <i id="sync-icon" class="fa-solid fa-arrows-rotate"></i>
+                                <span class="hidden sm:inline">Sinkronkan</span>
+                            </button>
+
+                            <a id="btn-open-drive-ext" href="https://drive.google.com" target="_blank" rel="noopener noreferrer"
+                                class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition flex items-center gap-1.5">
+                                <i class="fa-brands fa-google-drive"></i>
+                                <span class="hidden sm:inline">Buka di Drive</span>
+                            </a>
+
+                            <!-- Tombol Admin Only -->
+                            <button id="btn-new-folder" class="admin-only px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold shadow-xs transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-folder-plus"></i>
+                                <span class="hidden sm:inline">Folder Baru</span>
+                            </button>
+
+                            <button id="btn-add-file" class="admin-only px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shadow-xs transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Tambah Dokumen</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mode 1: Explorer Aplikasi -->
+                    <div id="explorer-app-mode" class="space-y-6">
+                        <!-- Grid Folder -->
+                        <div id="folders-section">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Folder Arsip</h3>
+                                <span id="folder-count-label" class="text-xs text-slate-400">0 folder</span>
+                            </div>
+                            <div id="folders-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+                                <!-- Diisi oleh JS -->
+                            </div>
+                        </div>
+
+                        <!-- Daftar File -->
+                        <div id="files-section" class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+                            <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+                                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Dokumen di Folder Ini</h3>
+                                <span id="file-count-label" class="text-xs text-slate-400">0 file</span>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-sm">
+                                    <thead class="bg-slate-50 text-slate-500 text-xs uppercase font-semibold border-b border-slate-100">
+                                        <tr>
+                                            <th class="px-5 py-3">Nama File</th>
+                                            <th class="px-5 py-3 hidden sm:table-cell">Tipe</th>
+                                            <th class="px-5 py-3 hidden md:table-cell">Ukuran</th>
+                                            <th class="px-5 py-3 hidden lg:table-cell">Diperbarui</th>
+                                            <th class="px-5 py-3 text-right">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="explorer-files-tbody" class="divide-y divide-slate-100">
+                                        <!-- Diisi oleh JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mode 2: Embed Google Drive Langsung -->
+                    <div id="explorer-embed-mode" class="hidden bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+                        <div class="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-slate-50/70">
+                            <div class="flex items-center gap-2 text-sm font-semibold text-slate-700">
+                                <i class="fa-brands fa-google-drive text-emerald-600 text-lg"></i>
+                                <span>Tampilan Langsung Google Drive (Real-time)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button id="embed-grid-btn" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-100 text-emerald-800">
+                                    <i class="fa-solid fa-grip mr-1"></i> Grid
+                                </button>
+                                <button id="embed-list-btn" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-200 text-slate-700">
+                                    <i class="fa-solid fa-list mr-1"></i> List
+                                </button>
+                            </div>
+                        </div>
+                        <div id="embed-container" class="w-full h-[540px] flex items-center justify-center bg-slate-100 p-4">
+                            <!-- Iframe atau pesan jika belum disetel -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== PAGE 3: PANDUAN & PENGATURAN DRIVE ========== -->
+                <section id="page-settings" class="page-section hidden space-y-6 fade-in max-w-4xl">
+                    <!-- Form Pengaturan Drive -->
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6">
+                        <div class="flex items-start justify-between gap-4 mb-5 pb-4 border-b border-slate-100">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">Pengaturan Sinkronisasi Google Drive</h3>
+                                <p class="text-sm text-slate-500 mt-0.5">Hubungkan aplikasi ini dengan folder Google Drive resmi SDI Walisongo.</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                                <i class="fa-brands fa-google-drive text-xl"></i>
+                            </div>
+                        </div>
+
+                        <form id="settings-form" class="space-y-4">
+                            <div>
+                                <label for="setting-drive-url" class="block text-sm font-medium text-slate-700 mb-1.5">
+                                    Link Folder Google Drive Publik
+                                </label>
+                                <input type="url" id="setting-drive-url"
+                                    placeholder="https://drive.google.com/drive/folders/1AbCdEfGhIjKlMnOpQrStUvWxYz"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                                <p class="text-xs text-slate-400 mt-1.5">
+                                    Pastikan akses folder di Google Drive diatur ke <strong>"Siapa saja yang memiliki link" (Anyone with the link)</strong>.
+                                </p>
+                            </div>
+
+                            <div>
+                                <label for="setting-drive-id" class="block text-sm font-medium text-slate-700 mb-1.5">
+                                    ID Folder Google Drive (Otomatis untuk Embed)
+                                </label>
+                                <input type="text" id="setting-drive-id"
+                                    placeholder="Contoh: 1AbCdEfGhIjKlMnOpQrStUvWxYz"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                            </div>
+
+                            <div class="pt-2 flex items-center justify-between flex-wrap gap-3">
+                                <p id="settings-readonly-note" class="hidden text-xs text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-lg">
+                                    <i class="fa-solid fa-lock mr-1"></i> Hanya Admin yang dapat menyimpan perubahan pengaturan.
+                                </p>
+                                <button type="submit" id="btn-save-settings" class="admin-only px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-2 ml-auto">
+                                    <i class="fa-solid fa-floppy-disk"></i>
+                                    Simpan Pengaturan
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Panduan Langkah Demi Langkah -->
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6">
+                        <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-book-open text-emerald-600"></i>
+                            Panduan Menghubungkan ke Google Drive Asli
+                        </h3>
+                        <ol class="space-y-4 text-sm text-slate-600 list-decimal list-inside">
+                            <li class="leading-relaxed">
+                                Buka <a href="https://drive.google.com" target="_blank" class="text-emerald-700 font-semibold hover:underline">Google Drive</a> menggunakan akun resmi SDI Walisongo.
+                            </li>
+                            <li class="leading-relaxed">
+                                Buat satu folder utama bernama <strong>"Rumah Arsip SDI Walisongo"</strong>, lalu di dalamnya buat subfolder seperti <em>Administrasi Sekolah, Kurikulum & Silabus, Kesiswaan, Keuangan & BOS, Surat Masuk & Keluar</em>.
+                            </li>
+                            <li class="leading-relaxed">
+                                Klik kanan folder utama → pilih <strong>Bagikan (Share)</strong> → pada bagian <em>Akses umum</em> ubah menjadi <strong>"Siapa saja yang memiliki link"</strong> dengan peran <strong>Pelihat (Viewer)</strong>.
+                            </li>
+                            <li class="leading-relaxed">
+                                Klik <strong>Salin link</strong>, lalu tempelkan ke kolom <em>Link Folder Google Drive Publik</em> di atas dan klik <strong>Simpan Pengaturan</strong>.
+                            </li>
+                            <li class="leading-relaxed">
+                                Setelah disimpan, Anda dapat membuka menu <strong>Folder & Arsip (Drive)</strong> dan memilih tab <strong>Embed Drive</strong> untuk melihat isi folder Google Drive asli secara langsung di dalam aplikasi ini!
+                            </li>
+                        </ol>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: TAMBAH FOLDER ==================== -->
+    <div id="modal-folder" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full overflow-hidden fade-in">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-folder-plus text-amber-500"></i> Buat Folder Baru
+                </h3>
+                <button class="modal-close text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="form-new-folder" class="p-6 space-y-4">
+                <div>
+                    <label for="folder-name-input" class="block text-sm font-medium text-slate-700 mb-1.5">Nama Folder</label>
+                    <input type="text" id="folder-name-input" required placeholder="Contoh: Rapor Semester Genap 2026"
+                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" class="modal-close px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Batal</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-700 hover:bg-emerald-800 text-white shadow-xs">Simpan Folder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: TAMBAH DOKUMEN ==================== -->
+    <div id="modal-file" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full overflow-hidden fade-in">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-file-circle-plus text-emerald-600"></i> Tambah Dokumen Arsip
+                </h3>
+                <button class="modal-close text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="form-new-file" class="p-6 space-y-4">
+                <div>
+                    <label for="file-name-input" class="block text-sm font-medium text-slate-700 mb-1.5">Nama Dokumen</label>
+                    <input type="text" id="file-name-input" required placeholder="Contoh: Kalender Pendidikan 2026.pdf"
+                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="file-type-input" class="block text-sm font-medium text-slate-700 mb-1.5">Jenis File</label>
+                        <select id="file-type-input" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <option value="pdf">PDF Document</option>
+                            <option value="doc">Word / Docs</option>
+                            <option value="xls">Excel / Sheets</option>
+                            <option value="img">Gambar / Foto</option>
+                            <option value="ppt">Presentasi</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="file-size-input" class="block text-sm font-medium text-slate-700 mb-1.5">Ukuran</label>
+                        <input type="text" id="file-size-input" placeholder="Contoh: 1.2 MB" value="1.0 MB"
+                            class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                </div>
+                <div>
+                    <label for="file-url-input" class="block text-sm font-medium text-slate-700 mb-1.5">Link Google Drive File</label>
+                    <input type="url" id="file-url-input" placeholder="https://drive.google.com/file/d/..."
+                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" class="modal-close px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Batal</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-700 hover:bg-emerald-800 text-white shadow-xs">Simpan Dokumen</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: PREVIEW DETAIL DOKUMEN ==================== -->
+    <div id="modal-preview" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full overflow-hidden fade-in">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="font-bold text-slate-900">Detail Dokumen</h3>
+                <button class="modal-close text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="p-6">
+                <div class="flex items-center gap-4 mb-5">
+                    <div id="preview-icon-box" class="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-2xl shrink-0">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h4 id="preview-name" class="font-bold text-slate-900 text-base break-words">-</h4>
+                        <p id="preview-folder" class="text-xs text-slate-500 mt-0.5">Folder: -</p>
+                    </div>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-4 space-y-2 text-sm border border-slate-100 mb-6">
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Tipe File</span>
+                        <span id="preview-type" class="font-semibold text-slate-800 uppercase">-</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Ukuran</span>
+                        <span id="preview-size" class="font-semibold text-slate-800">-</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Tanggal Diperbarui</span>
+                        <span id="preview-date" class="font-semibold text-slate-800">-</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <a id="preview-drive-link" href="#" target="_blank" rel="noopener noreferrer"
+                        class="flex-1 py-2.5 px-4 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold rounded-xl text-center transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka / Unduh
+                    </a>
+                    <button id="preview-delete-btn" class="admin-only py-2.5 px-3.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-xl transition" title="Hapus Dokumen">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPT APLIKASI & FIREBASE ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, addDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global Environment Config
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'rumah-arsip-sdi-walisongo';
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let useFirestore = false;
+
+        // State Aplikasi
+        let userRole = null; // 'admin' | 'guest'
+        let currentPage = 'dashboard';
+        let currentFolderId = 'root';
+        let searchQuery = '';
+        let explorerMode = 'app'; // 'app' | 'embed'
+        let embedViewType = 'grid'; // 'grid' | 'list'
+        let selectedFile = null;
+
+        // Pengaturan Default Drive
+        let driveSettings = {
+            folderUrl: 'https://drive.google.com/drive/folders/',
+            folderId: ''
+        };
+
+        // Data Awal (Seed Data) jika database masih kosong
+        const defaultFolders = [
+            { id: 'f_admin', name: 'Administrasi Sekolah', parentId: 'root', createdAt: '2026-01-10' },
+            { id: 'f_kurikulum', name: 'Kurikulum & Silabus', parentId: 'root', createdAt: '2026-01-12' },
+            { id: 'f_kesiswaan', name: 'Kesiswaan', parentId: 'root', createdAt: '2026-01-15' },
+            { id: 'f_keuangan', name: 'Keuangan & BOS', parentId: 'root', createdAt: '2026-02-01' },
+            { id: 'f_surat', name: 'Surat Masuk & Keluar', parentId: 'root', createdAt: '2026-02-05' },
+            { id: 'f_dokumentasi', name: 'Dokumentasi Kegiatan', parentId: 'root', createdAt: '2026-02-10' }
+        ];
+
+        const defaultFiles = [
+            { id: 'doc_1', name: 'SK Pembagian Tugas Mengajar 2026.pdf', folderId: 'f_admin', type: 'pdf', size: '1.4 MB', updatedAt: '2026-12-20', url: 'https://drive.google.com' },
+            { id: 'doc_2', name: 'Kalender Pendidikan SDI Walisongo.pdf', folderId: 'f_kurikulum', type: 'pdf', size: '2.1 MB', updatedAt: '2026-12-18', url: 'https://drive.google.com' },
+            { id: 'doc_3', name: 'Daftar Hadir Siswa Semester Ganjil.xlsx', folderId: 'f_kesiswaan', type: 'xls', size: '840 KB', updatedAt: '2026-12-15', url: 'https://drive.google.com' },
+            { id: 'doc_4', name: 'Laporan Penggunaan Dana BOS Triwulan IV.xlsx', folderId: 'f_keuangan', type: 'xls', size: '1.8 MB', updatedAt: '2026-12-12', url: 'https://drive.google.com' },
+            { id: 'doc_5', name: 'Surat Edaran Libur Semester 2026.docx', folderId: 'f_surat', type: 'doc', size: '320 KB', updatedAt: '2026-12-10', url: 'https://drive.google.com' },
+            { id: 'doc_6', name: 'Dokumentasi Maulid Nabi 1448H.jpg', folderId: 'f_dokumentasi', type: 'img', size: '3.5 MB', updatedAt: '2026-12-05', url: 'https://drive.google.com' }
+        ];
+
+        let folders = [...defaultFolders];
+        let files = [...defaultFiles];
+
+        // Toast Helper
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = type === 'success'
+                ? 'bg-emerald-800 text-white border-emerald-700'
+                : type === 'error'
+                ? 'bg-red-600 text-white border-red-500'
+                : 'bg-slate-800 text-white border-slate-700';
+            const icon = type === 'success'
+                ? 'fa-circle-check text-amber-300'
+                : type === 'error'
+                ? 'fa-circle-exclamation text-red-200'
+                : 'fa-circle-info text-sky-300';
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border text-sm font-medium fade-in ${colors}`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-base shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // Helper Ikon File
+        function getFileVisual(type) {
+            switch (type) {
+                case 'pdf': return { icon: 'fa-file-pdf', bg: 'bg-red-50', text: 'text-red-600' };
+                case 'doc': return { icon: 'fa-file-word', bg: 'bg-blue-50', text: 'text-blue-600' };
+                case 'xls': return { icon: 'fa-file-excel', bg: 'bg-emerald-50', text: 'text-emerald-600' };
+                case 'img': return { icon: 'fa-file-image', bg: 'bg-purple-50', text: 'text-purple-600' };
+                case 'ppt': return { icon: 'fa-file-powerpoint', bg: 'bg-orange-50', text: 'text-orange-600' };
+                default: return { icon: 'fa-file-lines', bg: 'bg-slate-100', text: 'text-slate-600' };
+            }
+        }
+
+        function getFolderName(folderId) {
+            if (folderId === 'root') return 'Rumah Arsip';
+            const f = folders.find(x => x.id === folderId);
+            return f ? f.name : 'Arsip Utama';
+        }
+
+        // Ekstrak ID Folder dari URL Google Drive
+        function extractDriveId(url) {
+            if (!url) return '';
+            const match = url.match(/folders\/([a-zA-Z0-9_-]+)/);
+            return match ? match[1] : '';
+        }
+
+        // Inisialisasi Firebase Firestore
+        async function initFirebase() {
+            try {
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                    console.log('Firebase config tidak ditemukan, berjalan dalam mode memori lokal.');
+                    return;
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                currentUser = auth.currentUser;
+                useFirestore = !!currentUser;
+
+                if (useFirestore) {
+                    subscribeFirestore();
+                }
+            } catch (err) {
+                console.error('Gagal menginisialisasi Firebase:', err);
+                useFirestore = false;
+            }
+        }
+
+        // Subscribe real-time Firestore (Rule 1, 2, 3)
+        function subscribeFirestore() {
+            if (!currentUser || !db) return;
+
+            // Folders
+            const foldersRef = collection(db, 'artifacts', appId, 'public', 'data', 'folders');
+            onSnapshot(foldersRef, (snap) => {
+                if (snap.empty) {
+                    // Seed default folders
+                    defaultFolders.forEach(async (f) => {
+                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'folders', f.id), f);
+                    });
+                } else {
+                    folders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    renderAll();
+                }
+            }, (err) => console.error('Error folders snapshot:', err));
+
+            // Files
+            const filesRef = collection(db, 'artifacts', appId, 'public', 'data', 'files');
+            onSnapshot(filesRef, (snap) => {
+                if (snap.empty) {
+                    defaultFiles.forEach(async (f) => {
+                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'files', f.id), f);
+                    });
+                } else {
+                    files = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    renderAll();
+                }
+            }, (err) => console.error('Error files snapshot:', err));
+
+            // Settings
+            const settingsDoc = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'drive');
+            onSnapshot(settingsDoc, (snap) => {
+                if (snap.exists()) {
+                    driveSettings = snap.data();
+                    applyDriveSettings();
+                }
+            }, (err) => console.error('Error settings snapshot:', err));
+        }
+
+        function applyDriveSettings() {
+            const urlInput = document.getElementById('setting-drive-url');
+            const idInput = document.getElementById('setting-drive-id');
+            const extBtn = document.getElementById('btn-open-drive-ext');
+
+            if (urlInput) urlInput.value = driveSettings.folderUrl || '';
+            if (idInput) idInput.value = driveSettings.folderId || '';
+            if (extBtn) extBtn.href = driveSettings.folderUrl || 'https://drive.google.com';
+
+            renderEmbedDrive();
+        }
+
+        // ==================== RENDER FUNCTIONS ====================
+        function renderAll() {
+            renderDashboard();
+            renderExplorer();
+        }
+
+        function renderDashboard() {
+            document.getElementById('stat-total-files').textContent = files.length;
+            document.getElementById('stat-total-folders').textContent = folders.length;
+
+            const sortedFiles = [...files].sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+            const latestDate = sortedFiles.length > 0 ? sortedFiles[0].updatedAt : '-';
+            document.getElementById('stat-recent-date').textContent = latestDate;
+
+            const tbody = document.getElementById('recent-files-tbody');
+            const filtered = sortedFiles.filter(f =>
+                !searchQuery || f.name.toLowerCase().includes(searchQuery.toLowerCase())
+            ).slice(0, 6);
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="px-5 py-8 text-center text-slate-400">Tidak ada dokumen ditemukan.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(file => {
+                const vis = getFileVisual(file.type);
+                return `
+                <tr class="hover:bg-slate-50/80 transition cursor-pointer" data-file-id="${file.id}">
+                    <td class="px-5 py-3.5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-lg ${vis.bg} ${vis.text} flex items-center justify-center shrink-0">
+                                <i class="fa-solid ${vis.icon}"></i>
+                            </div>
+                            <span class="font-medium text-slate-800 truncate max-w-[180px] sm:max-w-xs">${file.name}</span>
+                        </div>
+                    </td>
+                    <td class="px-5 py-3.5 text-slate-500 text-xs">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">
+                            <i class="fa-regular fa-folder text-amber-500"></i> ${getFolderName(file.folderId)}
+                        </span>
+                    </td>
+                    <td class="px-5 py-3.5 text-slate-500 hidden md:table-cell">${file.size || '-'}</td>
+                    <td class="px-5 py-3.5 text-slate-500 hidden sm:table-cell">${file.updatedAt || '-'}</td>
+                    <td class="px-5 py-3.5 text-right">
+                        <button class="btn-preview-file px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition" data-file-id="${file.id}">
+                            Lihat
+                        </button>
+                    </td>
+                </tr>`;
+            }).join('');
+
+            tbody.querySelectorAll('tr[data-file-id]').forEach(tr => {
+                tr.addEventListener('click', () => openFilePreview(tr.dataset.fileId));
+            });
+        }
+
+        function renderBreadcrumb() {
+            const nav = document.getElementById('breadcrumb-nav');
+            const trail = [];
+            let ptr = currentFolderId;
+            while (ptr && ptr !== 'root') {
+                const found = folders.find(f => f.id === ptr);
+                if (!found) break;
+                trail.unshift(found);
+                ptr = found.parentId;
+            }
+
+            let html = `<button class="hover:text-emerald-700 flex items-center gap-1.5 ${currentFolderId === 'root' ? 'text-emerald-800 font-bold' : ''}" data-crumb="root">
+                <i class="fa-solid fa-house text-xs"></i> Rumah Arsip
+            </button>`;
+
+            trail.forEach((f, idx) => {
+                const isLast = idx === trail.length - 1;
+                html += `<i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+                <button class="hover:text-emerald-700 ${isLast ? 'text-emerald-800 font-bold' : ''}" data-crumb="${f.id}">
+                    ${f.name}
+                </button>`;
+            });
+
+            nav.innerHTML = html;
+            nav.querySelectorAll('button[data-crumb]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentFolderId = btn.dataset.crumb;
+                    renderExplorer();
+                });
+            });
+        }
+
+        function renderExplorer() {
+            renderBreadcrumb();
+
+            const visibleFolders = folders.filter(f =>
+                f.parentId === currentFolderId &&
+                (!searchQuery || f.name.toLowerCase().includes(searchQuery.toLowerCase()))
+            );
+
+            const visibleFiles = files.filter(f =>
+                (searchQuery ? f.name.toLowerCase().includes(searchQuery.toLowerCase()) : f.folderId === currentFolderId)
+            );
+
+            // Render Folders Grid
+            const folderCount = document.getElementById('folder-count-label');
+            folderCount.textContent = `${visibleFolders.length} folder`;
+            const foldersGrid = document.getElementById('folders-grid');
+
+            if (visibleFolders.length === 0) {
+                foldersGrid.innerHTML = `<div class="col-span-full bg-white border border-dashed border-slate-200 rounded-2xl p-6 text-center text-sm text-slate-400">
+                    Tidak ada subfolder di lokasi ini.
+                </div>`;
+            } else {
+                foldersGrid.innerHTML = visibleFolders.map(folder => {
+                    const countIn = files.filter(x => x.folderId === folder.id).length;
+                    return `
+                    <div class="group bg-white p-4 rounded-2xl border border-slate-200/80 hover:border-emerald-300 hover:shadow-md transition cursor-pointer flex items-center gap-3.5" data-open-folder="${folder.id}">
+                        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-500 group-hover:bg-amber-100 flex items-center justify-center text-xl shrink-0 transition">
+                            <i class="fa-solid fa-folder"></i>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h4 class="font-semibold text-slate-800 text-sm truncate group-hover:text-emerald-800 transition">${folder.name}</h4>
+                            <p class="text-xs text-slate-400 mt-0.5">${countIn} dokumen</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 group-hover:text-emerald-500 transition"></i>
+                    </div>`;
+                }).join('');
+
+                foldersGrid.querySelectorAll('[data-open-folder]').forEach(card => {
+                    card.addEventListener('click', () => {
+                        currentFolderId = card.dataset.openFolder;
+                        renderExplorer();
+                    });
+                });
+            }
+
+            // Render Files Table
+            document.getElementById('file-count-label').textContent = `${visibleFiles.length} file`;
+            const tbody = document.getElementById('explorer-files-tbody');
+
+            if (visibleFiles.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="px-5 py-10 text-center text-slate-400">
+                    <i class="fa-regular fa-folder-open text-2xl mb-2 block text-slate-300"></i>
+                    Belum ada dokumen di folder ini.
+                </td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = visibleFiles.map(file => {
+                const vis = getFileVisual(file.type);
+                return `
+                <tr class="hover:bg-slate-50/80 transition cursor-pointer" data-file-id="${file.id}">
+                    <td class="px-5 py-3.5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-lg ${vis.bg} ${vis.text} flex items-center justify-center shrink-0">
+                                <i class="fa-solid ${vis.icon}"></i>
+                            </div>
+                            <span class="font-medium text-slate-800 truncate max-w-[180px] sm:max-w-sm">${file.name}</span>
+                        </div>
+                    </td>
+                    <td class="px-5 py-3.5 text-slate-500 uppercase text-xs font-medium hidden sm:table-cell">${file.type}</td>
+                    <td class="px-5 py-3.5 text-slate-500 hidden md:table-cell">${file.size || '-'}</td>
+                    <td class="px-5 py-3.5 text-slate-500 hidden lg:table-cell">${file.updatedAt || '-'}</td>
+                    <td class="px-5 py-3.5 text-right">
+                        <button class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition">
+                            Detail
+                        </button>
+                    </td>
+                </tr>`;
+            }).join('');
+
+            tbody.querySelectorAll('tr[data-file-id]').forEach(tr => {
+                tr.addEventListener('click', () => openFilePreview(tr.dataset.fileId));
+            });
+        }
+
+        function renderEmbedDrive() {
+            const container = document.getElementById('embed-container');
+            const fid = (driveSettings.folderId || '').trim();
+            if (!fid) {
+                container.innerHTML = `
+                <div class="text-center max-w-md p-6">
+                    <div class="w-16 h-16 rounded-2xl bg-white shadow-xs text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-4">
+                        <i class="fa-brands fa-google-drive"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-800 mb-2">Folder Google Drive Belum Dihubungkan</h4>
+                    <p class="text-sm text-slate-500 mb-4">
+                        Masukkan Link atau ID Folder Google Drive Publik di menu <strong>Panduan & Pengaturan</strong> untuk menampilkan isi folder asli secara langsung di sini.
+                    </p>
+                    <button id="go-settings-from-embed" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold rounded-xl transition">
+                        Atur Link Google Drive
+                    </button>
+                </div>`;
+                const btn = document.getElementById('go-settings-from-embed');
+                if (btn) btn.addEventListener('click', () => navigateTo('settings'));
+            } else {
+                const viewMode = embedViewType === 'grid' ? 'grid' : 'list';
+                const embedUrl = `https://drive.google.com/embeddedfolderview?id=${encodeURIComponent(fid)}#${viewMode}`;
+                container.innerHTML = `<iframe src="${embedUrl}" class="w-full h-full rounded-xl border border-slate-200 bg-white" frameborder="0"></iframe>`;
+            }
+        }
+
+        // ==================== AUTH & NAVIGASI ====================
+        function enterApp(role) {
+            userRole = role;
+            document.getElementById('login-view').classList.add('hidden');
+            document.getElementById('app-view').classList.remove('hidden');
+
+            const isAdmin = role === 'admin';
+            document.getElementById('user-avatar').textContent = isAdmin ? 'A' : 'T';
+            document.getElementById('user-name-label').textContent = isAdmin ? 'Admin Arsip' : 'Tamu / Publik';
+            document.getElementById('user-role-label').textContent = isAdmin ? 'Akses Penuh (Kelola)' : 'Mode Baca Saja';
+
+            const badge = document.getElementById('header-role-badge');
+            if (isAdmin) {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+                badge.innerHTML = `<i class="fa-solid fa-user-shield"></i> <span class="hidden sm:inline">Admin</span>`;
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200';
+                badge.innerHTML = `<i class="fa-solid fa-eye"></i> <span class="hidden sm:inline">Akses Publik</span>`;
+            }
+
+            // Toggle tombol admin-only
+            document.querySelectorAll('.admin-only').forEach(el => {
+                el.style.display = isAdmin ? '' : 'none';
+            });
+            document.getElementById('settings-readonly-note').classList.toggle('hidden', isAdmin);
+            document.getElementById('setting-drive-url').disabled = !isAdmin;
+            document.getElementById('setting-drive-id').disabled = !isAdmin;
+
+            navigateTo('dashboard');
+            applyDriveSettings();
+            renderAll();
+            showToast(isAdmin ? 'Berhasil masuk sebagai Admin!' : 'Selamat datang di mode Akses Publik.', 'success');
+        }
+
+        function navigateTo(page) {
+            currentPage = page;
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`page-${page}`).classList.remove('hidden');
+
+            const titles = {
+                dashboard: 'Dashboard',
+                explorer: 'Folder & Arsip (Drive)',
+                settings: 'Panduan & Pengaturan Drive'
+            };
+            document.getElementById('page-title').textContent = titles[page] || 'Dashboard';
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const active = btn.dataset.page === page;
+                btn.className = active
+                    ? 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-white bg-emerald-800/90 shadow-sm'
+                    : 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-emerald-100 hover:bg-emerald-800/60 hover:text-white';
+            });
+
+            // Tutup sidebar di mobile
+            closeMobileSidebar();
+        }
+
+        // ==================== MODAL & PREVIEW ====================
+        function openModal(id) {
+            const m = document.getElementById(id);
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeAllModals() {
+            document.querySelectorAll('#modal-folder, #modal-file, #modal-preview').forEach(m => {
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            });
+        }
+
+        function openFilePreview(fileId) {
+            const file = files.find(f => f.id === fileId);
+            if (!file) return;
+            selectedFile = file;
+            const vis = getFileVisual(file.type);
+
+            const iconBox = document.getElementById('preview-icon-box');
+            iconBox.className = `w-14 h-14 rounded-2xl ${vis.bg} ${vis.text} flex items-center justify-center text-2xl shrink-0`;
+            iconBox.innerHTML = `<i class="fa-solid ${vis.icon}"></i>`;
+
+            document.getElementById('preview-name').textContent = file.name;
+            document.getElementById('preview-folder').textContent = `Folder: ${getFolderName(file.folderId)}`;
+            document.getElementById('preview-type').textContent = file.type;
+            document.getElementById('preview-size').textContent = file.size || '-';
+            document.getElementById('preview-date').textContent = file.updatedAt || '-';
+            document.getElementById('preview-drive-link').href = file.url || driveSettings.folderUrl || 'https://drive.google.com';
+
+            openModal('modal-preview');
+        }
+
+        // Mobile Sidebar helpers
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        function openMobileSidebar() {
+            sidebar.classList.remove('-translate-x-full');
+            overlay.classList.remove('hidden');
+        }
+        function closeMobileSidebar() {
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        }
+
+        // ==================== EVENT LISTENERS ====================
+        document.getElementById('open-sidebar').addEventListener('click', openMobileSidebar);
+        document.getElementById('close-sidebar').addEventListener('click', closeMobileSidebar);
+        overlay.addEventListener('click', closeMobileSidebar);
+
+        // Toggle password visibility
+        document.getElementById('toggle-password').addEventListener('click', () => {
+            const inp = document.getElementById('login-password');
+            const icon = document.querySelector('#toggle-password i');
+            if (inp.type === 'password') {
+                inp.type = 'text';
+                icon.className = 'fa-regular fa-eye-slash';
+            } else {
+                inp.type = 'password';
+                icon.className = 'fa-regular fa-eye';
+            }
+        });
+
+        // Submit Login Admin
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim();
+            const pass = document.getElementById('login-password').value.trim();
+            const errBox = document.getElementById('login-error');
+
+            if (email === 'admin@sdiwalisongo.sch.id' && pass === 'admin123') {
+                errBox.classList.add('hidden');
+                enterApp('admin');
+            } else {
+                errBox.classList.remove('hidden');
+            }
+        });
+
+        // Tombol Tamu / Akses Publik
+        document.getElementById('btn-guest-login').addEventListener('click', () => {
+            enterApp('guest');
+        });
+
+        // Logout
+        document.getElementById('btn-logout').addEventListener('click', () => {
+            userRole = null;
+            document.getElementById('app-view').classList.add('hidden');
+            document.getElementById('login-view').classList.remove('hidden');
+            document.getElementById('login-form').reset();
+            showToast('Anda telah keluar dari sistem.', 'info');
+        });
+
+        // Navigasi Sidebar
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => navigateTo(btn.dataset.page));
+        });
+        document.getElementById('dash-go-explorer').addEventListener('click', () => navigateTo('explorer'));
+        document.getElementById('dash-view-all-btn').addEventListener('click', () => navigateTo('explorer'));
+        document.getElementById('sidebar-open-drive-btn').addEventListener('click', () => {
+            window.open(driveSettings.folderUrl || 'https://drive.google.com', '_blank', 'noopener,noreferrer');
+        });
+
+        // Pencarian
+        ['global-search', 'mobile-search'].forEach(id => {
+            document.getElementById(id).addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderAll();
+            });
+        });
+
+        // Mode Explorer vs Embed Drive
+        document.getElementById('mode-app-btn').addEventListener('click', () => {
+            explorerMode = 'app';
+            document.getElementById('explorer-app-mode').classList.remove('hidden');
+            document.getElementById('explorer-embed-mode').classList.add('hidden');
+            document.getElementById('mode-app-btn').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-emerald-700 shadow-xs transition';
+            document.getElementById('mode-embed-btn').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        });
+
+        document.getElementById('mode-embed-btn').addEventListener('click', () => {
+            explorerMode = 'embed';
+            document.getElementById('explorer-app-mode').classList.add('hidden');
+            document.getElementById('explorer-embed-mode').classList.remove('hidden');
+            document.getElementById('mode-embed-btn').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-emerald-700 shadow-xs transition';
+            document.getElementById('mode-app-btn').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+            renderEmbedDrive();
+        });
+
+        document.getElementById('embed-grid-btn').addEventListener('click', () => {
+            embedViewType = 'grid';
+            document.getElementById('embed-grid-btn').className = 'px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-100 text-emerald-800';
+            document.getElementById('embed-list-btn').className = 'px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-200 text-slate-700';
+            renderEmbedDrive();
+        });
+
+        document.getElementById('embed-list-btn').addEventListener('click', () => {
+            embedViewType = 'list';
+            document.getElementById('embed-list-btn').className = 'px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-100 text-emerald-800';
+            document.getElementById('embed-grid-btn').className = 'px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-200 text-slate-700';
+            renderEmbedDrive();
+        });
+
+        // Tombol Sinkronkan
+        document.getElementById('btn-sync-drive').addEventListener('click', () => {
+            const icon = document.getElementById('sync-icon');
+            icon.classList.add('fa-spin');
+            setTimeout(() => {
+                icon.classList.remove('fa-spin');
+                renderAll();
+                if (explorerMode === 'embed') renderEmbedDrive();
+                showToast('Sinkronisasi dengan Google Drive berhasil diperbarui!', 'success');
+            }, 900);
+        });
+
+        // Modal controls
+        document.querySelectorAll('.modal-close').forEach(btn => btn.addEventListener('click', closeAllModals));
+        document.getElementById('btn-new-folder').addEventListener('click', () => openModal('modal-folder'));
+        document.getElementById('btn-add-file').addEventListener('click', () => openModal('modal-file'));
+
+        // Simpan Folder Baru
+        document.getElementById('form-new-folder').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('folder-name-input').value.trim();
+            if (!name) return;
+
+            const newFolder = {
+                name,
+                parentId: currentFolderId,
+                createdAt: new Date().toISOString().split('T')[0]
+            };
+
+            if (useFirestore && currentUser) {
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'folders'), newFolder);
+            } else {
+                folders.push({ id: 'f_' + Date.now(), ...newFolder });
+                renderAll();
+            }
+
+            e.target.reset();
+            closeAllModals();
+            showToast(`Folder "${name}" berhasil dibuat.`, 'success');
+        });
+
+        // Simpan Dokumen Baru
+        document.getElementById('form-new-file').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('file-name-input').value.trim();
+            const type = document.getElementById('file-type-input').value;
+            const size = document.getElementById('file-size-input').value.trim() || '1.0 MB';
+            const url = document.getElementById('file-url-input').value.trim() || driveSettings.folderUrl || 'https://drive.google.com';
+
+            const newFile = {
+                name,
+                folderId: currentFolderId,
+                type,
+                size,
+                url,
+                updatedAt: new Date().toISOString().split('T')[0]
+            };
+
+            if (useFirestore && currentUser) {
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'files'), newFile);
+            } else {
+                files.unshift({ id: 'doc_' + Date.now(), ...newFile });
+                renderAll();
+            }
+
+            e.target.reset();
+            closeAllModals();
+            showToast(`Dokumen "${name}" berhasil ditambahkan.`, 'success');
+        });
+
+        // Hapus Dokumen
+        document.getElementById('preview-delete-btn').addEventListener('click', async () => {
+            if (!selectedFile || userRole !== 'admin') return;
+            const targetId = selectedFile.id;
+            const targetName = selectedFile.name;
+
+            if (useFirestore && currentUser) {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'files', targetId));
+            } else {
+                files = files.filter(f => f.id !== targetId);
+                renderAll();
+            }
+
+            closeAllModals();
+            showToast(`Dokumen "${targetName}" telah dihapus.`, 'info');
+        });
+
+        // Auto-extract ID saat input URL berubah
+        document.getElementById('setting-drive-url').addEventListener('input', (e) => {
+            const extracted = extractDriveId(e.target.value);
+            if (extracted) {
+                document.getElementById('setting-drive-id').value = extracted;
+            }
+        });
+
+        // Simpan Pengaturan Drive
+        document.getElementById('settings-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (userRole !== 'admin') return;
+
+            const folderUrl = document.getElementById('setting-drive-url').value.trim();
+            let folderId = document.getElementById('setting-drive-id').value.trim();
+            if (!folderId && folderUrl) {
+                folderId = extractDriveId(folderUrl);
+            }
+
+            driveSettings = { folderUrl, folderId };
+
+            if (useFirestore && currentUser) {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'drive'), driveSettings);
+            }
+
+            applyDriveSettings();
+            showToast('Pengaturan sinkronisasi Google Drive disimpan!', 'success');
+        });
+
+        // Start Firebase on load
+        window.onload = function () {
+            initFirebase();
+        };
+    </script>
+</body>
+</html>
